@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n-title="signup.pageTitle">Tu tarjeta Caos — Caos Café</title>
+  <meta
+    name="description"
+    content="Crea tu tarjeta digital Caos y empieza a juntar sellos, puntos y recargar tu monedero."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gloria+Hallelujah&family=Londrina+Solid:wght@300;400;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css?v=5" />
+  <style>
+    /* registro */
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .signup-card {
+      background: var(--white);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 44px;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .signup-title {
+      font-family: "Londrina Solid", cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .signup-intro {
+      font-size: 1rem;
+      color: rgba(52, 52, 52, 0.78);
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .form-group label .required {
+      color: var(--terracotta);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 14px;
+      border: 1.5px solid rgba(52, 52, 52, 0.15);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--terracotta);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(52, 52, 52, 0.4);
+    }
+
+    .form-group input[type="date"] {
+      cursor: pointer;
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-group input.error,
+    .form-group select.error {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.04);
+    }
+
+    .error-message {
+      font-size: 0.85rem;
+      color: #dc2626;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      accent-color: var(--terracotta);
+    }
+
+    .checkbox-label {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-label a {
+      color: var(--terracotta);
+      text-decoration: underline;
+    }
+
+    .checkbox-label a:hover {
+      opacity: 0.8;
+    }
+
+    .checkbox-error {
+      font-size: 0.85rem;
+      color: #dc2626;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .checkbox-error.show {
+      display: block;
+    }
+
+    .signup-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      border: none;
+      background: var(--text);
+      color: var(--white);
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .signup-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .signup-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .success-container {
+      display: none;
+      text-align: center;
+    }
+
+    .success-code {
+      font-family: "Courier New", monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin: 24px 0;
+      word-break: break-all;
+    }
+
+    .wallet-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+      border: none;
+      background: #000;
+      color: #fff;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .wallet-badge:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    /* TODO: insignia oficial de Apple Wallet */
+
+    .success-qr {
+      margin: 24px 0;
+      display: none;
+    }
+
+    .success-qr svg {
+      max-width: 220px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .success-secondary {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(52, 52, 52, 0.08);
+      font-size: 0.95rem;
+      color: rgba(52, 52, 52, 0.7);
+    }
+
+    .success-secondary a {
+      color: var(--terracotta);
+      text-decoration: underline;
+    }
+
+    .generic-error {
+      background: rgba(220, 38, 38, 0.08);
+      border: 1.5px solid #dc2626;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      color: #dc2626;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .generic-error.show {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .signup-card {
+        border-radius: 24px;
+        padding: 28px;
+      }
+
+      .signup-title {
+        font-size: clamp(1.6rem, 5vw, 2rem);
+      }
+
+      .signup-intro {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .signup-card {
+        border-radius: 20px;
+        padding: 20px;
+        margin: 16px;
+      }
+
+      .signup-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">
+          <img src="img/logo.png" alt="Logo Caos Café" data-i18n-attr="alt:brand.logoAlt" />
+        </div>
+        <div class="brand-text">
+          <strong>Caos Café</strong>
+          <span>San José del Cabo</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="lang-switch" id="langToggle" type="button" role="switch" aria-checked="false" aria-label="English">
+          <span class="lang-label lang-es">ES</span>
+          <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+          <span class="lang-label lang-en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="signup-card">
+      <h1 class="signup-title" data-i18n="signup.title">Tu tarjeta Caos</h1>
+      <p class="signup-intro" data-i18n="signup.intro">Junta sellos para tu bebida gratis, usa tu monedero prepagado y acumula puntos.</p>
+
+      <div class="generic-error" id="genericError"></div>
+
+      <form class="signup-form" id="signupForm">
+        <div class="form-group">
+          <label for="nombre">
+            <span data-i18n="signup.nameLabel">Nombre</span>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            maxlength="60"
+            placeholder="Juan Pérez"
+            required
+            data-i18n-attr="placeholder:signup.namePlaceholder"
+          />
+          <div class="error-message" id="nombreError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="celular">
+            <span data-i18n="signup.phoneLabel">Celular</span>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="tel"
+            id="celular"
+            name="celular"
+            inputmode="tel"
+            placeholder="624 123 4567"
+            required
+            data-i18n-attr="placeholder:signup.phonePlaceholder"
+          />
+          <div class="error-message" id="celularError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="cumpleanos">
+            <span data-i18n="signup.birthdayLabel">Cumpleaños</span>
+            <span data-i18n="signup.optional">(opcional)</span>
+          </label>
+          <input type="date" id="cumpleanos" name="cumpleanos" />
+          <div class="error-message" id="cumplanosError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">
+            <span data-i18n="signup.emailLabel">Correo electrónico</span>
+            <span data-i18n="signup.optional">(opcional)</span>
+          </label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@email.com"
+            data-i18n-attr="placeholder:signup.emailPlaceholder"
+          />
+          <div class="error-message" id="correoError"></div>
+        </div>
+
+        <div class="checkbox-group">
+          <input
+            type="checkbox"
+            id="privacidad"
+            name="privacidad"
+            required
+          />
+          <label for="privacidad" class="checkbox-label">
+            <span data-i18n="signup.privacyCheckLabel">Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a> y los <a href="terminos.html" target="_blank">términos de la tarjeta</a></span>
+          </label>
+        </div>
+        <div class="checkbox-error" id="privacidadError"></div>
+
+        <!-- Honeypot -->
+        <input
+          type="text"
+          name="website"
+          class="honeypot"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <button type="submit" class="signup-btn" id="submitBtn" data-i18n="signup.submitButton">
+          Crear mi tarjeta
+        </button>
+      </form>
+
+      <div class="success-container" id="successContainer">
+        <h2 class="signup-title" id="successName"></h2>
+        <p data-i18n="signup.successMessage">Tu código de cliente:</p>
+        <div class="success-code" id="successCode"></div>
+
+        <a href="#" class="wallet-badge" id="walletLink" style="display: none;" data-i18n="signup.walletButton">
+          Agregar a Apple Wallet
+        </a>
+
+        <div class="success-qr" id="successQR">
+          <p data-i18n="signup.qrCaption">Guárdalo con una captura de pantalla y muéstralo en caja.</p>
+        </div>
+
+        <div class="success-secondary" id="successSecondary" style="display: none;">
+          <p data-i18n="signup.iphoneLink">¿Tienes iPhone? <a href="#" id="secondaryWalletLink">Abre esta página en tu iPhone</a> para agregar a Apple Wallet.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="i18n.js?v=6"></script>
+  <script>
+    const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:55321/functions/v1/customer-signup'
+      : 'https://xtwfopmvxjaavcxanzka.supabase.co/functions/v1/customer-signup';
+
+    const form = document.getElementById('signupForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successContainer = document.getElementById('successContainer');
+    const genericError = document.getElementById('genericError');
+
+    function isIOS() {
+      return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function sanitizePhone(phone) {
+      return phone.replace(/[\s\-+]/g, '').replace(/^52/, '').slice(-10);
+    }
+
+    function validateForm() {
+      const errors = {};
+      const nombre = document.getElementById('nombre').value.trim();
+      const celular = sanitizePhone(document.getElementById('celular').value);
+      const cumpleanos = document.getElementById('cumpleanos').value;
+      const correo = document.getElementById('correo').value.trim();
+      const privacidad = document.getElementById('privacidad').checked;
+
+      // Clear all errors
+      document.querySelectorAll('.error-message, .checkbox-error').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+      genericError.classList.remove('show');
+
+      if (!nombre || nombre.length === 0) {
+        errors.nombre = window.CAOS_LANG === 'en' ? 'Please enter your name.' : 'Por favor escribe tu nombre.';
+      }
+
+      if (!/^\d{10}$/.test(celular)) {
+        errors.celular = window.CAOS_LANG === 'en' ? 'Please enter a 10-digit phone number.' : 'Escribe tu celular a 10 dígitos.';
+      }
+
+      if (cumpleanos) {
+        const bd = new Date(cumpleanos);
+        const today = new Date();
+        if (bd >= today) {
+          errors.cumpleanos = window.CAOS_LANG === 'en' ? 'Birthday cannot be in the future.' : 'La fecha no puede ser futura.';
+        }
+      }
+
+      if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+        errors.correo = window.CAOS_LANG === 'en' ? 'Please enter a valid email.' : 'Por favor escribe un correo válido.';
+      }
+
+      if (!privacidad) {
+        errors.privacidad = window.CAOS_LANG === 'en' ? 'Please accept the privacy policy and terms.' : 'Necesitamos que aceptes el aviso de privacidad.';
+      }
+
+      return errors;
+    }
+
+    function displayErrors(errors) {
+      Object.keys(errors).forEach(field => {
+        const errorEl = document.getElementById(field + 'Error');
+        const inputEl = document.getElementById(field);
+        if (errorEl) {
+          errorEl.textContent = errors[field];
+          errorEl.classList.add('show');
+        }
+        if (inputEl) {
+          inputEl.classList.add('error');
+        }
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const errors = validateForm();
+      if (Object.keys(errors).length > 0) {
+        displayErrors(errors);
+        return;
+      }
+
+      const honeypot = document.querySelector('input[name="website"]').value;
+      if (honeypot) {
+        // Bot detected
+        form.style.display = 'none';
+        successContainer.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Creating your card…' : 'Creando tu tarjeta…';
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const celular = sanitizePhone(document.getElementById('celular').value);
+      const cumpleanos = document.getElementById('cumpleanos').value || null;
+      const correo = document.getElementById('correo').value.trim() || null;
+
+      try {
+        const response = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nombre,
+            phone: celular,
+            birthday: cumpleanos,
+            email: correo,
+            privacy: true,
+            website: honeypot,
+            lang: window.CAOS_LANG || 'es',
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.status === 201 && data.code) {
+          // Success
+          document.getElementById('successName').innerHTML = window.CAOS_LANG === 'en'
+            ? `All set, ${nombre}!`
+            : `¡Listo, ${nombre}!`;
+          document.getElementById('successCode').textContent = data.code;
+
+          if (isIOS()) {
+            const walletLink = document.getElementById('walletLink');
+            walletLink.href = data.passUrl || '#';
+            walletLink.style.display = 'inline-flex';
+            walletLink.textContent = window.CAOS_LANG === 'en'
+              ? 'Add to Apple Wallet'
+              : 'Agregar a Apple Wallet';
+          } else {
+            const qrContainer = document.getElementById('successQR');
+            qrContainer.style.display = 'block';
+            const qrSvg = document.createElement('div');
+            qrSvg.innerHTML = data.qrSvg;
+            qrContainer.insertBefore(qrSvg, qrContainer.firstChild);
+
+            const secondary = document.getElementById('successSecondary');
+            secondary.style.display = 'block';
+            const secondaryLink = document.getElementById('secondaryWalletLink');
+            secondaryLink.href = data.passUrl || '#';
+          }
+
+          form.style.display = 'none';
+          successContainer.style.display = 'block';
+        } else if (response.status === 409) {
+          const msg = window.CAOS_LANG === 'en'
+            ? 'You already have an account with this phone number. Ask for your card at the till.'
+            : 'Ya tienes cuenta con ese número. Pide tu tarjeta en caja.';
+          genericError.textContent = msg;
+          genericError.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Create my card' : 'Crear mi tarjeta';
+        } else if (response.status === 429) {
+          const msg = window.CAOS_LANG === 'en'
+            ? 'Too many attempts. Try again later.'
+            : 'Demasiados intentos. Intenta más tarde.';
+          genericError.textContent = msg;
+          genericError.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Create my card' : 'Crear mi tarjeta';
+        } else if (response.status === 400 && data.error) {
+          const errorMap = {
+            'nombre': window.CAOS_LANG === 'en' ? 'Please enter your name.' : 'Por favor escribe tu nombre.',
+            'celular': window.CAOS_LANG === 'en' ? 'Please enter a 10-digit phone number.' : 'Escribe tu celular a 10 dígitos.',
+            'correo': window.CAOS_LANG === 'en' ? 'Please enter a valid email.' : 'Por favor escribe un correo válido.',
+            'cumpleanos': window.CAOS_LANG === 'en' ? 'Invalid birthday.' : 'Cumpleaños inválido.',
+            'privacidad': window.CAOS_LANG === 'en' ? 'Please accept the privacy policy and terms.' : 'Necesitamos que aceptes el aviso de privacidad.',
+            'bot': window.CAOS_LANG === 'en' ? 'Error. Please try again.' : 'Error. Por favor intenta de nuevo.',
+          };
+          const msg = errorMap[data.error] || (window.CAOS_LANG === 'en' ? 'Error. Please try again.' : 'Error. Por favor intenta de nuevo.');
+          if (data.error === 'bot') {
+            genericError.textContent = msg;
+            genericError.classList.add('show');
+          } else if (errorMap[data.error]) {
+            const errorEl = document.getElementById(data.error + 'Error');
+            const inputEl = document.getElementById(data.error);
+            if (errorEl) {
+              errorEl.textContent = msg;
+              errorEl.classList.add('show');
+            }
+            if (inputEl) {
+              inputEl.classList.add('error');
+            }
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Create my card' : 'Crear mi tarjeta';
+        } else {
+          const msg = window.CAOS_LANG === 'en'
+            ? 'Network error. Please check your connection and try again.'
+            : 'Error de conexión. Por favor verifica tu internet e intenta de nuevo.';
+          genericError.textContent = msg;
+          genericError.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Create my card' : 'Crear mi tarjeta';
+        }
+      } catch (err) {
+        const msg = window.CAOS_LANG === 'en'
+          ? 'Network error. Please check your connection and try again.'
+          : 'Error de conexión. Por favor verifica tu internet e intenta de nuevo.';
+        genericError.textContent = msg;
+        genericError.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = window.CAOS_LANG === 'en' ? 'Create my card' : 'Crear mi tarjeta';
+      }
+    });
+
+    // Update privacy links for current language
+    function updatePrivacyLinks() {
+      const privacyLink = document.querySelector('.checkbox-label a[href="privacidad.html"]');
+      const termsLink = document.querySelector('.checkbox-label a[href="terminos.html"]');
+      if (privacityLink) privacyLink.textContent = window.CAOS_LANG === 'en' ? 'privacy policy' : 'aviso de privacidad';
+      if (termsLink) termsLink.textContent = window.CAOS_LANG === 'en' ? 'card terms' : 'términos de la tarjeta';
+    }
+
+    // Initial call and re-apply when language changes
+    updatePrivacyLinks();
+    const originalApply = window.applyI18n;
+    window.applyI18n = function(lang) {
+      if (originalApply) originalApply(lang);
+      updatePrivacyLinks();
+    };
+  </script>
+</body>
+</html>

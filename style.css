@@ -595,7 +595,16 @@ a {
   opacity: 0.86;
 }
 
-.whatsapp-float {
+.footer-card a {
+  color: inherit;
+  text-decoration: underline;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.footer-card a:hover {
+  opacity: 1;
+}
   position: fixed;
   right: 18px;
   bottom: 18px;

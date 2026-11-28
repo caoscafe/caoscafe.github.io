@@ -18,6 +18,7 @@
     "nav.about": "About us",
     "nav.visit": "Visit us",
     "nav.invoice": "Invoicing",
+    "nav.card": "Your card",
     "brand.logoAlt": "Caos Café logo",
 
     "hero.tag": "Your café in San José del Cabo",
@@ -87,6 +88,24 @@
     "footer.tagline": "Good coffee, good company and a place to stay.",
     "whatsapp.label": "Open WhatsApp",
     "lang.switchLabel": "Ver en español",
+
+    "signup.pageTitle": "Your Caos card — Caos Café",
+    "signup.title": "Your Caos card",
+    "signup.intro": "Collect stamps for a free drink, use your prepaid wallet and earn points.",
+    "signup.nameLabel": "Name",
+    "signup.namePlaceholder": "John Doe",
+    "signup.phoneLabel": "Phone",
+    "signup.phonePlaceholder": "624 123 4567",
+    "signup.birthdayLabel": "Birthday",
+    "signup.emailLabel": "Email",
+    "signup.emailPlaceholder": "example@email.com",
+    "signup.optional": "(optional)",
+    "signup.privacyCheckLabel": "I accept the <a href=\"privacidad.html\" target=\"_blank\">privacy policy</a> and the <a href=\"terminos.html\" target=\"_blank\">card terms</a>",
+    "signup.submitButton": "Create my card",
+    "signup.successMessage": "Your customer code:",
+    "signup.walletButton": "Add to Apple Wallet",
+    "signup.qrCaption": "Save this with a screenshot and show it at the till.",
+    "signup.iphoneLink": "Have an iPhone? <a href=\"#\" id=\"secondaryWalletLink\">Open this page on your iPhone</a> to add to Apple Wallet.",
   };
 
   const STORAGE_KEY = "caos_lang";
