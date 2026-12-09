@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n-title="cookies.pageTitle">Galletas navideñas — Caos Café</title>
+  <meta name="description" content="Arma tu caja de 10 galletas navideñas de Caos Café y pídela por WhatsApp. Recoge en San José del Cabo." />
+  <meta property="og:title" content="Galletas navideñas — Caos Café" />
+  <meta property="og:description" content="Caja de 10 galletas: chispas de chocolate, brownie, pistache y red velvet. Pídela por WhatsApp." />
+  <meta property="og:image" content="https://www.cafecaos.com/img/galletas-hero-900.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gloria+Hallelujah&family=Londrina+Solid:wght@300;400;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preload" as="image" href="img/galletas-hero-900.webp"
+        imagesrcset="img/galletas-hero-900.webp 900w, img/galletas-hero-1600.webp 1600w" imagesizes="100vw" />
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="galletas.css?v=1" />
+</head>
+<body class="cookies-page">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/">
+        <div class="brand-logo">
+          <img src="img/logo.png" alt="Logo Caos Café" data-i18n-attr="alt:brand.logoAlt" />
+        </div>
+        <div class="brand-text">
+          <strong>Caos Café</strong>
+          <span>San José del Cabo</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="lang-switch" id="langToggle" type="button" role="switch" aria-checked="false" aria-label="English">
+          <span class="lang-label lang-es">ES</span>
+          <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+          <span class="lang-label lang-en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ck-hero" id="hero">
+      <picture>
+        <source type="image/webp" srcset="img/galletas-hero-900.webp 900w, img/galletas-hero-1600.webp 1600w" sizes="100vw" />
+        <img class="ck-hero-img" src="img/galletas-hero-900.jpg" alt="Caja navideña de galletas de Caos Café"
+             data-i18n-attr="alt:cookies.heroAlt" fetchpriority="high" />
+      </picture>
+      <div class="ck-hero-copy">
+        <p class="ck-eyebrow" data-i18n="cookies.eyebrow">Edición navideña · bajo pedido</p>
+        <h1 data-i18n="cookies.title">Caja de 10 galletas</h1>
+        <p data-i18n="cookies.lead">Arma tu caja con tus sabores favoritos y recógela en Caos. Del 10 al 23 de diciembre y del 28 de diciembre al 15 de enero.</p>
+        <button class="ck-scroll" id="scrollDown" type="button">
+          <span data-i18n="cookies.cta">Haz tu pedido</span>
+          <span class="ck-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="ck-build" id="armar" aria-labelledby="buildTitle">
+      <div class="container ck-build-inner">
+        <h2 id="buildTitle" data-i18n="cookies.buildTitle">Arma tu caja</h2>
+        <p class="ck-sub" data-i18n="cookies.buildSub">Elige 10 galletas. La caja cuesta $400; cada pistache suma $10.</p>
+
+        <div class="ck-progress" aria-hidden="true"><div class="ck-progress-bar" id="progressBar"></div></div>
+        <p class="ck-count" id="countText" aria-live="polite"></p>
+        <ul class="ck-flavors" id="flavors"></ul>
+
+        <div class="ck-when" id="whenBlock">
+          <h3 data-i18n="cookies.whenTitle">¿Cuándo la recoges?</h3>
+          <button class="ck-date-btn" id="dateBtn" type="button" aria-haspopup="dialog"><span id="dateLabel"></span></button>
+          <p class="ck-note" data-i18n="cookies.hoursNote">Recoges en Caos Café, de 8:00 a. m. a 6:00 p. m. Pide con un día de anticipación.</p>
+        </div>
+
+        <div class="ck-summary" id="summaryBlock">
+          <div class="ck-total-row"><span data-i18n="cookies.total">Total</span><strong id="totalText"></strong></div>
+          <p class="ck-breakdown" id="breakdown"></p>
+          <a class="ck-order" id="orderBtn" role="button" aria-disabled="true" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="cookies.order">Pedir por WhatsApp</span>
+          </a>
+          <p class="ck-hint" id="hint" aria-live="polite"></p>
+        </div>
+
+        <p class="ck-closed" id="closedMsg" hidden data-i18n="cookies.closed">Los pedidos navideños ya cerraron. ¡Gracias por tu cariño!</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ck-dialog" id="slotDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" class="ck-dialog-inner">
+      <div class="ck-dialog-head">
+        <h3 id="dialogTitle" data-i18n="cookies.dialogTitle">Fecha y hora de recogida</h3>
+        <button class="ck-close" value="cancel" aria-label="Cerrar" data-i18n-attr="aria-label:cookies.close">×</button>
+      </div>
+      <p class="ck-dialog-label" data-i18n="cookies.day">Día</p>
+      <div class="ck-days" id="days"></div>
+      <p class="ck-dialog-label" data-i18n="cookies.time">Hora</p>
+      <div class="ck-times" id="times"></div>
+      <button class="ck-confirm" id="confirmSlot" value="ok" disabled data-i18n="cookies.confirm">Listo</button>
+    </form>
+  </dialog>
+
+  <script src="i18n.js?v=7"></script>
+  <script type="module" src="galletas.js?v=1"></script>
+</body>
+</html>

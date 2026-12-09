@@ -19,6 +19,26 @@
     "nav.visit": "Visit us",
     "nav.invoice": "Invoicing",
     "nav.card": "Your card",
+    "nav.cookies": "Holiday cookies",
+
+    "cookies.pageTitle": "Holiday cookies — Caos Café",
+    "cookies.heroAlt": "Caos Café holiday cookie box",
+    "cookies.eyebrow": "Holiday edition · made to order",
+    "cookies.title": "Box of 10 cookies",
+    "cookies.lead": "Build your box with your favorite flavors and pick it up at Caos. December 10–23 and December 28 – January 15.",
+    "cookies.cta": "Place your order",
+    "cookies.buildTitle": "Build your box",
+    "cookies.buildSub": "Choose 10 cookies. The box is $400 MXN; each pistachio adds $10.",
+    "cookies.whenTitle": "When will you pick it up?",
+    "cookies.hoursNote": "Pick up at Caos Café, 8:00 AM to 6:00 PM. Please order one day ahead.",
+    "cookies.total": "Total",
+    "cookies.order": "Order on WhatsApp",
+    "cookies.closed": "Holiday orders are closed. Thank you for the love!",
+    "cookies.dialogTitle": "Pickup date and time",
+    "cookies.close": "Close",
+    "cookies.day": "Day",
+    "cookies.time": "Time",
+    "cookies.confirm": "Done",
     "brand.logoAlt": "Caos Café logo",
 
     "hero.tag": "Your café in San José del Cabo",
@@ -133,6 +153,8 @@
       });
     });
     ES["meta.title"] = document.title;
+    const titleKey = document.querySelector("title")?.dataset.i18nTitle;
+    if (titleKey) ES[titleKey] = document.title;
     ES["meta.description"] = document.querySelector('meta[name="description"]').content;
     ES["lang.switchLabel"] = "View in English";
   }
@@ -150,7 +172,8 @@
         if (dict[key] != null) el.setAttribute(attr, dict[key]);
       });
     });
-    document.title = dict["meta.title"];
+    const titleKey = document.querySelector("title")?.dataset.i18nTitle || "meta.title";
+    document.title = dict[titleKey] ?? dict["meta.title"];
     document.querySelector('meta[name="description"]').content = dict["meta.description"];
 
     const btn = document.getElementById("langToggle");
@@ -160,6 +183,7 @@
     }
     if (window.renderCaosMenu) window.renderCaosMenu(lang);
     window.CAOS_LANG = lang;
+    window.dispatchEvent(new CustomEvent("caos:lang", { detail: lang }));
   }
 
   snapshotSpanish();
