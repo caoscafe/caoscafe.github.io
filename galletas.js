@@ -2,7 +2,7 @@
 import {
   FLAVORS, BOX_SIZE, BOX_PRICE, emptyBox, count, total, change, isReady, cabosNow, availableDates, timeSlots,
   weekday, fmtTime, pesos, waLink, SHORT_DAYS, SHORT_MONTHS,
-} from './galletas-logic.js?v=1'
+} from './galletas-logic.js?v=2'
 
 const $ = (id) => document.getElementById(id)
 const lang = () => (window.CAOS_LANG === 'en' ? 'en' : 'es')
@@ -11,13 +11,13 @@ const T = {
     of: (n) => `${n} de ${BOX_SIZE} galletas`, full: '¡Caja completa!', left: (n) => (n === 1 ? 'Te falta 1 galleta' : `Te faltan ${n} galletas`),
     needDate: 'Elige fecha y hora para recoger', ready: 'Todo listo: se abrirá WhatsApp con tu pedido',
     gone: 'Ese horario ya no está disponible; elige otro', pick: 'Elegir fecha y hora', box: 'Caja',
-    pist: (n) => `${n} pistache × $10`, extra: '+$10 c/u', add: 'Agregar', remove: 'Quitar',
+    extra: '+$10 c/u', add: 'Agregar', remove: 'Quitar',
   },
   en: {
     of: (n) => `${n} of ${BOX_SIZE} cookies`, full: 'Box complete!', left: (n) => `${n} more cookie${n === 1 ? '' : 's'} to go`,
     needDate: 'Choose a pickup date and time', ready: 'All set: WhatsApp will open with your order',
     gone: 'That time is no longer available; please pick another', pick: 'Choose date and time', box: 'Box',
-    pist: (n) => `${n} pistachio × $10`, extra: '+$10 each', add: 'Add', remove: 'Remove',
+    extra: '+$10 each', add: 'Add', remove: 'Remove',
   },
 }
 
@@ -48,11 +48,12 @@ function renderFlavors() {
 }
 
 function renderSummary() {
-  const L = T[lang()], n = count(q), p = q.pistache || 0, ready = isReady(q, slot), btn = $('orderBtn')
+  const L = T[lang()], n = count(q), ready = isReady(q, slot), btn = $('orderBtn')
   $('progressBar').style.width = `${(n / BOX_SIZE) * 100}%`
   $('countText').textContent = n === BOX_SIZE ? L.full : L.of(n)
   $('totalText').textContent = `${pesos(total(q))} MXN`
-  $('breakdown').textContent = p ? `${L.box} ${pesos(BOX_PRICE)} + ${L.pist(p)}` : ''
+  const extras = FLAVORS.filter((f) => f.extra && q[f.id]).map((f) => `${q[f.id]} ${f[lang()].toLowerCase()} × ${pesos(f.extra)}`)
+  $('breakdown').textContent = extras.length ? [`${L.box} ${pesos(BOX_PRICE)}`, ...extras].join(' + ') : ''
   $('dateLabel').textContent = slot ? `${shortDate(slot.date)} · ${fmtTime(slot.min, lang())}` : L.pick
   $('dateBtn').classList.toggle('is-set', !!slot)
   btn.classList.toggle('is-ready', ready)

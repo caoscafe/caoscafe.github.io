@@ -12,6 +12,12 @@ test('precio: caja $400; cada pistache +$10', () => {
   assert.equal(G.total(box({ pistache: 10 })), 50000)
 })
 
+test('red velvet también +$10 por galleta (Brau)', () => {
+  assert.equal(G.total(box({ redvelvet: 10 })), 50000)
+  assert.equal(G.total(box({ chispas: 5, pistache: 3, redvelvet: 2 })), 45000)
+  assert.equal(G.total(box({ chispas: 5, brownie: 5 })), 40000)
+})
+
 test('cambiar cantidades: nunca más de 10 ni menos de 0', () => {
   const full = box({ chispas: 10 })
   assert.deepEqual(G.change(full, 'brownie', 1), full)           // llena: no entra otra

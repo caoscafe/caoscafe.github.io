@@ -7,8 +7,8 @@ export const BOX_PRICE = 40000
 export const FLAVORS = [
   { id: 'chispas', es: 'Chispas de chocolate', en: 'Chocolate chip', extra: 0 },
   { id: 'brownie', es: 'Brownie', en: 'Brownie', extra: 0 },
-  { id: 'pistache', es: 'Pistache', en: 'Pistachio', extra: 1000 },     // +$10 por galleta
-  { id: 'redvelvet', es: 'Red velvet', en: 'Red velvet', extra: 0 },
+  { id: 'pistache', es: 'Pistache', en: 'Pistachio', extra: 1000 },       // +$10 por galleta
+  { id: 'redvelvet', es: 'Red velvet', en: 'Red velvet', extra: 1000 },    // +$10 por galleta
 ]
 export const WINDOWS = [['2026-12-10', '2026-12-23'], ['2026-12-28', '2027-01-15']]
 export const OPEN_MIN = 8 * 60

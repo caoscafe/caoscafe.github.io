@@ -28,7 +28,7 @@
     "cookies.lead": "Build your box with your favorite flavors and pick it up at Caos. December 10–23 and December 28 – January 15.",
     "cookies.cta": "Place your order",
     "cookies.buildTitle": "Build your box",
-    "cookies.buildSub": "Choose 10 cookies. The box is $400 MXN; each pistachio adds $10.",
+    "cookies.buildSub": "Choose 10 cookies. The box is $400 MXN; each pistachio or red velvet adds $10.",
     "cookies.whenTitle": "When will you pick it up?",
     "cookies.hoursNote": "Pick up at Caos Café, 8:00 AM to 6:00 PM. Please order one day ahead.",
     "cookies.total": "Total",
